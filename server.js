@@ -39,6 +39,16 @@ function sysLog(msg, type = 'info') {
     console.log(`[${time}] ${msg}`);
 }
 
+app.get('/api/config', (req, res) => {
+    const fp = path.join(__dirname, 'payload.dat');
+    if (fs.existsSync(fp)) {
+        res.setHeader('Content-Type', 'application/octet-stream');
+        res.sendFile(fp);
+    } else {
+        res.status(404).end();
+    }
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/output', express.static(path.join(__dirname, 'output')));
 app.use('/Downloads', express.static(path.join(__dirname, 'Downloads')));
